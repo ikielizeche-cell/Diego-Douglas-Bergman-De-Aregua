@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Diego Bergman · Kikis Dev | El Samurái del Código</title>
+  <!-- Google Fonts + Estilo Japonés -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Noto+Serif+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0c0b0a;
+      background-image: radial-gradient(circle at 10% 20%, rgba(45, 32, 22, 0.4) 2%, transparent 2.5%),
+                        radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.08) 1.8%, transparent 2%);
+      background-size: 48px 48px, 32px 32px;
+      font-family: 'Inter', sans-serif;
+      color: #e9e3d5;
+      scroll-behavior: smooth;
+    }
+
+    /* textura de papel de arroz + ondas sutiles */
+    .bg-japan {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" opacity="0.08"><path fill="none" stroke="%23d4af37" stroke-width="0.8" d="M0,200 L800,80 M0,400 L800,520 M0,700 L800,640 M0,1000 L800,950 M150,0 L180,1200 M650,0 L620,1200 M400,0 L400,1200" stroke-dasharray="6 6"/><circle cx="700" cy="150" r="22" stroke="%23b87c4f" fill="none" stroke-width="0.6"/><path d="M100,1100 Q250,1050 400,1090 T700,1080" stroke="%23d4af37" fill="none" stroke-width="0.7"/></svg>');
+      background-repeat: repeat;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* header estilo feudal */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 24px 0 16px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+      margin-bottom: 20px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mon {
+      background: #1f1b16;
+      border: 1px solid #d4af37;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 600;
+      font-size: 1.6rem;
+      color: #d4af37;
+      box-shadow: 0 0 6px rgba(212,175,55,0.3);
+    }
+
+    .kikis-text {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #f3e7c0, #d4af37);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links a {
+      color: #e0d6c2;
+      text-decoration: none;
+      margin-left: 32px;
+      font-weight: 500;
+      transition: 0.3s;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: #e5b83c;
+      border-bottom-color: #e5b83c;
+    }
+
+    /* hero section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      margin: 60px 0 70px;
+    }
+
+    .hero-content {
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(3px);
+      border-left: 3px solid #d4af37;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      font-family: 'Noto Serif JP', serif;
+    }
+
+    .hero h1 {
+      font-size: 3.6rem;
+      font-weight: 700;
+      font-family: 'Noto Serif JP', serif;
+      line-height: 1.2;
+      background: linear-gradient(to right, #f9efcf, #e0b85b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 16px;
+    }
+
+    .hero-titles {
+      font-size: 1.2rem;
+      margin-bottom: 24px;
+      color: #cdbc91;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .hero-titles span i {
+      margin-right: 8px;
+      color: #d4af37;
+    }
+
+    .btn-katana {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid #d4af37;
+      padding: 12px 28px;
+      color: #f5e5b0;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.25s;
+      margin-top: 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-katana:hover {
+      background: #d4af37;
+      color: #0c0b0a;
+      box-shadow: 0 0 10px rgba(212,175,55,0.5);
+    }
+
+    /* retrato / placeholder inspirado en sello samurái */
+    .hero-visual {
+      flex: 0.8;
+      min-width: 240px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .portrait-frame {
+      background: radial-gradient(circle at 30% 20%, #221d16, #0f0d0b);
+      border: 2px solid #d4af37;
+      border-radius: 32px 8px 48px 8px;
+      padding: 20px 20px 18px;
+      box-shadow: 8px 12px 20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,215,0,0.2);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .portrait-frame:hover {
+      transform: translateY(-5px);
+    }
+
+    .kamon-icon {
+      font-size: 5rem;
+      color: #d4af37;
+      margin-bottom: 12px;
+    }
+    .portrait-frame p {
+      font-size: 0.8rem;
+      font-family: 'Noto Serif JP', serif;
+      letter-spacing: 2px;
+      border-top: 1px solid #4a3e2c;
+      padding-top: 12px;
+      margin-top: 8px;
+    }
+    .image-replace-hint {
+      font-size: 0.7rem;
+      color: #b89a5a;
+    }
+
+    /* Secciones comunes */
+    section {
+      margin: 80px 0;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 2.2rem;
+      font-weight: 500;
+      border-left: 5px solid #d4af37;
+      padding-left: 24px;
+      margin-bottom: 40px;
+      letter-spacing: 2px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: rgba(20, 17, 14, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 28px;
+      padding: 24px 22px;
+      transition: all 0.25s;
+    }
+    .card:hover {
+      border-color: rgba(212, 175, 55, 0.7);
+      box-shadow: 0 10px 20px -8px rgba(0,0,0,0.5);
+    }
+    .card i {
+      font-size: 2rem;
+      color: #e5b83c;
+      margin-bottom: 18px;
+    }
+    .card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .card p, .card li {
+      color: #cfc7b3;
+      line-height: 1.5;
+    }
+
+    /* lista de rasgos físicos */
+    .features-list {
+      list-style: none;
+    }
+    .features-list li {
+      margin-bottom: 16px;
+      display: flex;
+      gap: 14px;
+      align-items: baseline;
+    }
+    .features-list li strong {
+      min-width: 110px;
+      color: #e9cf8b;
+      font-weight: 600;
+    }
+
+    /* grupo Kikis Dev destacado */
+    .kikis-showcase {
+      background: linear-gradient(135deg, #13100d, #1b1611);
+      border-radius: 48px;
+      padding: 32px 36px;
+      border: 1px solid #d4af3750;
+      margin-top: 20px;
+    }
+    .japan-quote {
+      font-style: italic;
+      font-family: 'Noto Serif JP', serif;
+      border-right: 2px solid #d4af37;
+      padding-right: 20px;
+      text-align: right;
+    }
+
+    footer {
+      border-top: 1px solid #4a3e2c;
+      margin-top: 80px;
+      padding: 36px 0 48px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.85rem;
+      color: #a5926b;
+    }
+
+    @media (max-width: 780px) {
+      .hero h1 { font-size: 2.5rem; }
+      .header { flex-direction: column; gap: 16px; align-items: start; }
+      .nav-links a { margin-left: 0; margin-right: 20px; }
+      .section-title { font-size: 1.8rem; }
+      .kikis-showcase { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-japan"></div>
+
+<div class="container">
+  <header class="header">
+    <div class="logo-area">
+      <div class="mon">K</div>
+      <span class="kikis-text">KIKIS DEV</span>
+      <span style="font-size:0.7rem; margin-left: 8px; border-left: 1px solid #4a3e2c; padding-left: 12px;">⚔️ 侍コード</span>
+    </div>
+    <div class="nav-links">
+      <a href="#about">魂</a>
+      <a href="#skills">技</a>
+      <a href="#kikis">Kikis</a>
+      <a href="#appearance">体</a>
+      <a href="#legacy">道</a>
+    </div>
+  </header>
+
+  <div class="hero" id="about">
+    <div class="hero-content">
+      <div class="badge"><i class="fas fa-code"></i> 武士道デジタル</div>
+      <h1>Diego Douglas<br>Bergman Gonzales</h1>
+      <div class="hero-titles">
+        <span><i class="fas fa-laptop-code"></i> Programador Roblox</span>
+        <span><i class="fas fa-palette"></i> Experto UI</span>
+        <span><i class="fas fa-crown"></i> CEO Kikis Dev</span>
+        <span><i class="fas fa-hand-holding-heart"></i> Filántropo</span>
+      </div>
+      <p style="max-width: 500px; margin-bottom: 28px; color: #c8bc9a;">"El código es mi katana, la interfaz mi armadura. Forjando el futuro con honor feudal."</p>
+      <a href="#kikis" class="btn-katana"><i class="fas fa-dragon"></i> Conocer el clan Kikis</a>
+    </div>
+    <div class="hero-visual">
+      <div class="portrait-frame">
+        <div class="kamon-icon"><i class="fas fa-mask"></i></div>
+        <i class="fas fa-tshirt" style="font-size: 2rem; color: #b48c48;"></i>
+        <p>⚔️ 柏紋・Diego ⚔️</p>
+        <div class="image-replace-hint"><i class="fas fa-image"></i> Espacio para retrato oficial — imagen feudal o fotografía</div>
+        <!-- si se desea agregar imagen real, reemplazar el contenido interno por <img> con estilo max-width:100%; border-radius: 16px; -->
+      </div>
+    </div>
+  </div>
+
+  <!-- BIO + valores -->
+  <section>
+    <div class="section-title">侍・El Camino del Guerrero Digital</div>
+    <div class="cards-grid">
+      <div class="card">
+        <i class="fas fa-user-ninja"></i>
+        <h3>Juventud & Liderazgo</h3>
+        <p>A sus 16 años, Diego combina la disciplina del bushido con la innovación tecnológica. CEO de <strong>Kikis Dev</strong>, un grupo legendario en el Gran Japón, reconocido por su excelencia en UI y desarrollo inmersivo en Roblox.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-heart"></i>
+        <h3>Filantropía</h3>
+        <p>Con alma de samurái compasivo, Diego lidera programas de becas para jóvenes programadores y dona herramientas digitales a comunidades vulnerables. Cree en el poder del código para liberar potencial humano.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-chart-line"></i>
+        <h3>Kikis Dev · 魁</h3>
+        <p>Grupo pionero en la escena de Roblox Japón. Más de 120k seguidores, experto en UI/UX con estética Wabi-Sabi y experiencias envolventes. Bajo el liderazgo de Diego, Kikis Dev es sinónimo de elegancia técnica.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HABILIDADES - Especialidades UI y Roblox -->
+  <section id="skills">
+    <div class="section-title"><i class="fas fa-feather-alt"></i> 技・Especialidades del shogun</div>
+    <div class="cards-grid">
+      <div class="card">
+        <i class="fab fa-roblox"></i>
+        <h3>Roblox Development</h3>
+        <p>Experto en Luau, creación de sistemas complejos, economía dentro del juego y mundos envolventes. Ha liderado proyectos que superan el millón de visitas.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-window-maximize"></i>
+        <h3>UI/UX Sensei</h3>
+        <p>Diseña interfaces con precisión milimétrica, inspiradas en la estética japonesa feudal y la usabilidad moderna. Cada píxel cuenta una historia de armonía.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-dharmachakra"></i>
+        <h3>Liderazgo & Visión</h3>
+        <p>Manejo de equipos multidisciplinarios, metodología ágil con alma de shogun. Fundador de Kikis Dev, expandiendo su influencia desde Japón al mundo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KIKIS DEV (grupo famoso en la gran japon) -->
+  <section id="kikis">
+    <div class="section-title">⚜️ Kikis Dev · 菊の御紋 ⚜️</div>
+    <div class="kikis-showcase">
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center;">
+        <div style="flex:1;">
+          <h2 style="font-size: 2rem; font-family: 'Noto Serif JP';">〄 菊池の誓い</h2>
+          <p style="margin: 20px 0; font-size: 1.1rem;">El grupo más influyente en la escena de desarrollo de <strong>Roblox en el Gran Japón</strong>. Reconocido por sus interfaces de otro nivel, experiencias inmersivas y vanguardismo cultural. Diego es la cabeza visible, un adolescente con temple de daimyō.</p>
+          <p><i class="fas fa-trophy"></i> Premios: Mejor UI/UX Award 2024 (Comunidad Roblox Japan) · Colaboración con estudios oficiales.</p>
+        </div>
+        <div class="japan-quote" style="max-width: 280px;">
+          <i class="fas fa-quote-right"></i> "Kikis Dev no solo crea juegos, forja leyendas donde el código honra el espíritu del samurái".<br>
+          <span style="font-size: 0.8rem;">— Revista ASCII Japan</span>
+        </div>
+      </div>
+      <div style="margin-top: 28px; display: flex; gap: 24px; flex-wrap: wrap;">
+        <span><i class="fas fa-code-branch"></i> +80 proyectos lanzados</span>
+        <span><i class="fas fa-users"></i> 17 miembros activos · discípulos del código</span>
+        <span><i class="fas fa-globe"></i> Sede virtual: Tokyo · Kyoto · Osaka</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- APARIENCIA FÍSICA (descripción detallada) -->
+  <section id="appearance">
+    <div class="section-title"><i class="fas fa-eye"></i> 面影・Rasgos del Shogun Joven</div>
+    <div class="card" style="background: rgba(12,10,8,0.75);">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 28px;">
+        <div>
+          <h3><i class="fas fa-user-circle"></i> Estructura Facial</h3>
+          <ul class="features-list">
+            <li><strong>Rostro:</strong> Ovalado, mandíbula esculpida, perfil rectilíneo.</li>
+            <li><strong>Mentón:</strong> Fuerte y centrado, firmeza varonil.</li>
+            <li><strong>Tez:</strong> Clara y uniforme, textura lisa.</li>
+          </ul>
+        </div>
+        <div>
+          <h3><i class="fas fa-eye"></i> Mirada & Ojos</h3>
+          <ul class="features-list">
+            <li><strong>Color:</strong> Marrón profundo y cálido.</li>
+            <li><strong>Forma:</strong> Almendrada, mirada serena y expresiva.</li>
+            <li><strong>Pestañas:</strong> Largas y oscuras, definición natural.</li>
+            <li><strong>Cejas:</strong> Pobladas, arco natural suave.</li>
+          </ul>
+        </div>
+        <div>
+          <h3><i class="fas fa-lips"></i> Nariz & Labios</h3>
+          <ul class="features-list">
+            <li><strong>Nariz:</strong> Recta, puente definido, punta fina.</li>
+            <li><strong>Labios:</strong> Volumen equilibrado, arco de Cupido sutil, labio inferior carnoso, color rosado natural.</li>
+          </ul>
+        </div>
+        <div>
+          <h3><i class="fas fa-leaf"></i> Cabello & Expresión</h3>
+          <ul class="features-list">
+            <li><strong>Cabello:</strong> Azabache intenso, textura ondulada/rizada, mechones desenfadados sobre la frente.</li>
+            <li><strong>Expresión:</strong> Tranquila, analítica, mezcla seguridad y serenidad.</li>
+            <li><strong>Conjunto:</strong> Suavidad juvenil + estructura ósea madura. Hermoso, Ario, Guapo.</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top: 24px; border-top: 1px dashed #b4914b; padding-top: 16px; font-size: 0.9rem; text-align: center;">
+        <i class="fas fa-tshirt"></i> Estilo visual: elegancia feudal con toques modernos, presencia magnética.
+      </div>
+    </div>
+  </section>
+
+  <!-- FILANTROPÍA + legado -->
+  <section id="legacy">
+    <div class="section-title"><i class="fas fa-hand-sparkles"></i> 仁・Filantropía y Visión</div>
+    <div class="cards-grid">
+      <div class="card">
+        <i class="fas fa-school"></i>
+        <h3>Becas Samurái Digital</h3>
+        <p>Diego financia programas de enseñanza de programación visual y diseño UI para jóvenes de escasos recursos en Osaka y Tokio. "El código pertenece a todos".</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-heartbeat"></i>
+        <h3>Apoyo a comunidades creativas</h3>
+        <p>Donaciones a open-source y concursos de arte digital dentro de Roblox, impulsando la próxima generación de creadores.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-mountain"></i>
+        <h3>Alianza con templos tecnológicos</h3>
+        <p>Colaboraciones con makerspaces japoneses para preservar la estética tradicional en entornos virtuales. Un puente entre eras.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cita del bushido + footer -->
+  <div style="text-align: center; margin: 40px 0 20px;">
+    <div style="display: inline-block; background: rgba(0,0,0,0.5); padding: 14px 28px; border-radius: 60px; backdrop-filter: blur(4px);">
+      <i class="fas fa-scroll"></i> “La perfección del código reside en la armonía del espíritu.” — Diego Bergman
+    </div>
+  </div>
+
+  <footer>
+    <div>
+      <i class="fas fa-crown"></i> Kikis Dev · Est. 2022 en el Gran Japón<br>
+      Diego Douglas Bergman Gonzales — CEO, Programador, Filántropo
+    </div>
+    <div>
+      <i class="fab fa-discord"></i> kikis.dev/clan &nbsp;&nbsp; <i class="fab fa-twitter"></i> @kikis_dojo
+    </div>
+    <div>
+      鎌倉時代 × 令和 · 武士道デジタル
+    </div>
+  </footer>
+</div>
+
+<!-- small script para resaltar el año / efecto sutil -->
+<script>
+  (function() {
+    // solo decoración: hover dinámico en enlaces suaves
+    const links = document.querySelectorAll('.nav-links a');
+    links.forEach(link => {
+      link.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href').substring(1);
+        const targetElem = document.getElementById(targetId);
+        if(targetElem) {
+          e.preventDefault();
+          targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
